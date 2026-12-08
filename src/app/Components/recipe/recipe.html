@@ -1,0 +1,171 @@
+@if(loading()){
+  <div class="flex items-center justify-center p-8">
+    <div class="h-10 w-10 animate-spin rounded-full border-4 border-gray-200 border-t-blue-600"></div>
+  </div>
+}@else{
+<div class="p-6 max-w-2xl mx-auto">
+    <div class="overflow-x-auto rounded-lg border border-green-500 shadow-sm">
+        <table class="min-w-full divide-y divide-green-500 bg-white text-sm">
+
+
+            <!-- Table Body -->
+            <tbody class="divide-y divide-green-500">
+                @for (r of this.groupedRecipeArr; track r) {
+                <tr class="hover:bg-gray-50 transition-colors align-top">
+                    @for(t of r; track t){
+
+                    <td class="px-4 py-0">
+                <tr class="align-top">
+                    <td class="align-top">
+                        <div class="font-medium text-gray-900">{{t.name}} </div>
+                        <div class="text-gray-500 text-xs">feeds {{t.feeds}}</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="px-1 py-1 text-gray-600 text-xs ">
+                        @for(i of t.ingredients|keyvalue;track i.key){
+                        {{i.value}} X {{i.key}} <br>
+
+                        }
+                    </td>
+                </tr>
+
+                </td>
+                }
+
+
+
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="4" class="px-6 py-8 text-center text-gray-500">
+                        No recipes found.
+                    </td>
+                </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+</div>
+<div class="p-6 max-w-sm mx-auto">
+    <div class="overflow-x-auto rounded-lg border border-green-500 shadow-sm">
+        <form [formGroup]="ingredientsForm">
+
+            <table class="min-w-full divide-y divide-green-500 bg-white text-sm">
+
+                <!-- Table Body -->
+                <tbody class="divide-y divide-green-500">
+
+                    <tr class="border-0">
+                        <td class="px-4 py-2">
+                            <input id="cucumberId" type="number" formControlName="cucumber" placeholder="0"
+                                class="w-24  px-1 rounded-md border" />
+                        </td>
+                        <td class="px-4 py-2  text-gray-600 text-xs">
+                            <div> X Cucumber</div>
+                        </td>
+                    </tr>
+
+                    <tr class="border-0">
+                        <td class="px-4 py-2" >
+                            <input id="olivesId" type="number" formControlName="olives" placeholder="0"
+                                class="w-24  px-1 rounded-md border" />
+                        </td>
+                        <td class="px-4 py-2  text-gray-600 text-xs">
+                            <div> X Olives</div>
+                        </td>
+                    </tr>
+                    <tr class="border-0">
+                        <td class="px-4 py-2">
+                            <input id="lettuceId" type="number" formControlName="lettuce" placeholder="0"
+                                class="w-24  px-1 rounded-md border" />
+                        </td>
+                        <td class="px-4 py-2  text-gray-600 text-xs">
+                            <div> X Lettuce</div>
+                        </td>
+                    </tr>
+                    <tr class="border-0">
+                        <td class="px-4 py-2">
+                            <input id="meatId" type="number" formControlName="meat" placeholder="0"
+                                class="w-24 px-1  rounded-md border" />
+                        </td>
+                        <td class="px-4 py-2  text-gray-600 text-xs">
+                            <div> X Meat</div>
+                        </td>
+                    </tr>
+                    <tr class="border-0">
+                        <td class="px-4 py-2">
+                            <input id="tomatoId" type="number" formControlName="tomato" placeholder="0"
+                                class="w-24  px-1 rounded-md border" />
+                        </td>
+                        <td class="px-4 py-2  text-gray-600 text-xs">
+                            <div> X Tomato</div>
+                        </td>
+                    </tr>
+                    <tr class="border-0">
+                        <td class="px-4 py-2">
+                            <input id="cheeseId" type="number" formControlName="cheese" placeholder="0"
+                                class="w-24 px-1 rounded-md border" />
+                        </td>
+                        <td class="px-4 py-2  text-gray-600 text-xs">
+                            <div> X Cheese</div>
+                        </td>
+                    </tr>
+                    <tr class="border-0">
+                        <td class="px-4 py-2 ">
+                            <input id="doughId" type="number" formControlName="dough" placeholder="0"
+                                class="w-24 px-1 rounded-md border" />
+                        </td >
+                        <td class="px-4 py-2  text-gray-600 text-xs">
+                            <div> X Dough</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="px-16 py-2">
+                           <button class=" rounded-lg bg-green-600 px-4 py-2 font-semibold text-white shadow-sm
+                            hover:bg-green-900 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 disabled:opacity-50"
+                            (click)="CalculateOptimal()"
+                            >Calculate Optimal Recipes</button>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+
+            </table>
+        </form>
+
+    </div>
+</div>
+<div class="p-6 max-w-md mx-auto" *ngIf="this.resultPeople()">
+    <div class="overflow-x-auto rounded-lg border border-gray-500 shadow-sm">
+        <form [formGroup]="ingredientsForm">
+
+            <table class="min-w-full divide-y divide-gray-500 bg-white text-sm">
+
+                <!-- Table Body -->
+                <tbody class="divide-y divide-gray-500">
+
+                    <tr class="border-0">
+                        <td class="px-4 py-2  text-gray-600 text-xs" >
+                            Amount of people that can be fed = {{this.resultPeople()?.numberOfPeopleFed}}
+                        </td>
+                        <td class="px-4 py-2  text-gray-600 text-xs">
+                             @for(r of this.resultPeople()!.numberOfRecipies|keyvalue; track r.key){
+                                   <div class="text-gray-500 text-xs">{{r.key}} : {{r.value}}</div>
+                             }
+                        </td>
+                    </tr>
+
+                  
+
+                </tbody>
+
+
+            </table>
+        </form>
+
+    </div>
+</div>
+}
